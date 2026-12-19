@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d10" />
+  <meta name="description" content="OCTO ELO — официальный рейтинг шахматного клуба OCTOCHESS. Сезонная таблица, Зал Славы, правила и калькулятор ELO." />
+  <title>OCTO ELO — Рейтинг клуба OCTOCHESS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Roboto+Mono:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Classic full-width esports top bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#leaderboard" class="brand" data-tab-link="leaderboard">
+        <img src="assets/logo.svg" alt="OCTO ELO" class="brand-logo" />
+        <div class="brand-info">
+          <div class="brand-name-row">
+            <span class="brand-name">OCTO <span class="brand-accent">ELO</span></span>
+            <span id="demo-badge" class="tag-demo" hidden>DEMO</span>
+          </div>
+          <span class="brand-sub" id="club-subtitle">Рейтинг клуба OCTOCHESS</span>
+        </div>
+      </a>
+
+      <nav class="topnav" role="tablist" aria-label="Разделы сайта">
+        <button type="button" class="topnav-tab is-active" role="tab" aria-selected="true" data-tab="leaderboard">
+          Лидерборд
+        </button>
+        <button type="button" class="topnav-tab" role="tab" aria-selected="false" data-tab="hall">
+          Зал Славы
+        </button>
+        <button type="button" class="topnav-tab" role="tab" aria-selected="false" data-tab="rules">
+          Как считается ELO
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <a id="tg-link" href="https://t.me/octochess" target="_blank" rel="noopener noreferrer" class="btn-tg">
+          @octochess
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Season status & awards strip -->
+  <section class="season-bar">
+    <div class="container season-bar-inner">
+      <div class="season-meta">
+        <div class="season-title-row">
+          <span class="season-status-dot" aria-hidden="true"></span>
+          <span id="season-name" class="season-title">Сезон #1: Зима 2026–2027</span>
+        </div>
+        <p class="awards-line">
+          <svg class="ico ico-inline" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+          ТОП-3 сезона получают вечные трофеи в Зал Славы и секретный Wild Card на закрытый финальный ивент сезона
+        </p>
+      </div>
+
+      <div class="countdown-box" aria-live="polite">
+        <span class="countdown-caption">До конца сезона</span>
+        <div class="countdown-row" id="season-countdown">
+          <div class="cd-cell"><span id="cd-days">--</span><small>дн</small></div>
+          <div class="cd-cell"><span id="cd-hours">--</span><small>ч</small></div>
+          <div class="cd-cell"><span id="cd-mins">--</span><small>м</small></div>
+          <div class="cd-cell"><span id="cd-secs">--</span><small>с</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-wrap">
+    <div id="status-banner" class="alert-box" hidden></div>
+
+    <!-- TAB 1: LEADERBOARD -->
+    <section id="tab-leaderboard" class="tab-panel is-active" role="tabpanel">
+      <!-- Compact stats bar -->
+      <div class="stats-bar">
+        <div class="stat-cell">
+          <span class="stat-label">Участников</span>
+          <span class="stat-value" id="stat-players">—</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">Зачётных партий</span>
+          <span class="stat-value" id="stat-matches">—</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">Турниров сезона</span>
+          <span class="stat-value" id="stat-tournaments">—</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">Средний ELO</span>
+          <span class="stat-value" id="stat-avg-elo">—</span>
+        </div>
+        <div class="stat-cell stat-cell--wide">
+          <span class="stat-label">Последний учтённый турнир</span>
+          <span class="stat-value stat-value--text" id="last-tournament-label">—</span>
+        </div>
+      </div>
+
+      <!-- TOP-3 Podium -->
+      <div class="block-head">
+        <h2>ТОП-3 сезона</h2>
+        <span class="block-sub">Переходящие короны лиги</span>
+      </div>
+      <div class="podium-row" id="podium-grid" aria-label="Подиум ТОП-3"></div>
+
+      <!-- Filter Toolbar -->
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="search-field">
+            <svg class="ico search-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="search" id="search-input" placeholder="Поиск по нику..." autocomplete="off" />
+          </div>
+          <div class="filter-group" id="tier-filters" role="group" aria-label="Фильтр по званию"></div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" id="lb-table">
+            <thead>
+              <tr>
+                <th data-sort="rank" class="th-center col-rank is-sorted-asc">#</th>
+                <th data-sort="nickname" class="col-player">Игрок</th>
+                <th data-sort="rating" class="th-right col-elo">ELO</th>
+                <th data-sort="last_tournament_delta" class="th-right col-delta">Δ</th>
+                <th data-sort="rank_tier" class="col-tier">Звание</th>
+                <th data-sort="season_wins" class="th-center col-wdl">В-Н-П</th>
+                <th data-sort="season_winrate" class="th-right col-wr">WR%</th>
+                <th data-sort="season_scalps" class="th-center col-scalps" title="Победы над ТОП-3">Скальпы</th>
+                <th data-sort="all_time_peak" class="th-right col-peak">Пик</th>
+              </tr>
+            </thead>
+            <tbody id="lb-tbody"></tbody>
+          </table>
+        </div>
+        <div id="lb-empty" class="empty-msg" hidden>
+          По заданному фильтру игроки не найдены.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HALL OF FAME -->
+    <section id="tab-hall" class="tab-panel" role="tabpanel" hidden>
+      <div class="block-head">
+        <h2>Рекорды клуба</h2>
+        <span class="block-sub">Накопительная статистика за все сезоны</span>
+      </div>
+      <div class="records-row" id="records-grid"></div>
+
+      <div class="block-head" style="margin-top: 24px;">
+        <h2>Архив сезонов</h2>
+        <span class="block-sub">Вечные медали призёров ТОП-3</span>
+      </div>
+      <div class="hof-stack" id="hof-list"></div>
+    </section>
+
+    <!-- TAB 3: RULES -->
+    <section id="tab-rules" class="tab-panel" role="tabpanel" hidden>
+      <div class="rules-intro">
+        <h2>Регламент расчёта OCTO ELO</h2>
+        <p>
+          Рейтинг рассчитывается по формуле ФИДЕ за каждую реально сыгранную партию.
+          Стартовый рейтинг — <strong>1000</strong>, минимальный порог — <strong>800</strong>.
+          Технические поражения (<code>+:-</code>), неявки и партии короче 2 ходов в расчёт не идут.
+        </p>
+      </div>
+
+      <div class="rules-columns">
+        <div class="info-box">
+          <h3>Формула ФИДЕ</h3>
+          <div class="formula-block">
+            E<sub>A</sub> = 1 / (1 + 10<sup>(R<sub>B</sub> − R<sub>A</sub>) / 400</sup>)<br />
+            Δ = round(K × (S − E<sub>A</sub>))
+          </div>
+          <p class="box-text">Победа над более сильным соперником приносит больше очков, поражение — отнимает меньше.</p>
+        </div>
+
+        <div class="info-box">
+          <h3>Коэффициент K</h3>
+          <table class="mini-table">
+            <tbody>
+              <tr><td>Калибровка (первые 10 игр сезона)</td><td class="t-right mono accent-teal">K = 40</td></tr>
+              <tr><td>Отбор (Swiss / группы)</td><td class="t-right mono">K = 24</td></tr>
+              <tr><td>Плей-офф (1/4, 1/2, Финал)</td><td class="t-right mono accent-gold">K = 32</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-box">
+          <h3>Бонусы за место в турнире</h3>
+          <table class="mini-table">
+            <tbody>
+              <tr><td>1 место</td><td class="t-right mono gain">+25 ELO</td></tr>
+              <tr><td>2 место</td><td class="t-right mono gain">+15 ELO</td></tr>
+              <tr><td>3–4 место</td><td class="t-right mono gain">+10 ELO</td></tr>
+              <tr><td>5–8 место</td><td class="t-right mono gain">+5 ELO</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-box info-box--gold">
+          <h3>Охота на королей</h3>
+          <p class="box-text">
+            Победа над игроком из текущего <strong>ТОП-3</strong> рейтинга даёт победителю дополнительно
+            <strong class="gain">+10 ELO</strong> и <strong>+1 скальп</strong> в профиль.
+            Короны лиги: <strong>#1</strong>, <strong>#2</strong>, <strong>#3</strong>.
+          </p>
+          <p class="box-text muted">Для исторических турниров, импортированных из базы бота, баунти можно отключать флагом <code>apply_bounty: false</code>, чтобы сохранять полное совпадение со старой таблицей.</p>
+        </div>
+
+        <div class="info-box">
+          <h3>Сезоны по 3 месяца</h3>
+          <p class="box-text">
+            При закрытии сезона ТОП-3 фиксируются в Зале Славы с вечными медалями, а рейтинг всех игроков сбрасывается до <strong>1000</strong>.
+          </p>
+          <table class="mini-table">
+            <tbody>
+              <tr><td>Сбрасывается</td><td class="t-right muted">ELO, игры, В-Н-П, серия сезона</td></tr>
+              <tr><td>Остаётся навсегда</td><td class="t-right gain">Пик, всего игр/побед, медали, ачивки</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-box">
+          <h3>Античит и пересчёт</h3>
+          <p class="box-text">
+            Исходная история хранится в <code>data/history.json</code>. При бане нарушителя запускается команда
+            <code>python elo_engine.py ban &lt;nick&gt;</code> либо кнопка <strong>Recalculate OCTO ELO</strong> во вкладке GitHub Actions.
+          </p>
+        </div>
+      </div>
+
+      <!-- Calculator -->
+      <div class="panel calc-panel">
+        <div class="panel-head">
+          <h3>Калькулятор матча</h3>
+          <span class="block-sub">Предварительный расчёт изменения ELO</span>
+        </div>
+        <div class="calc-form">
+          <label class="field">
+            <span>Ваш ELO</span>
+            <input type="number" id="calc-ra" value="1054" min="800" max="2500" step="1" />
+          </label>
+          <label class="field">
+            <span>ELO соперника</span>
+            <input type="number" id="calc-rb" value="1121" min="800" max="2500" step="1" />
+          </label>
+          <label class="field">
+            <span>Этап (K)</span>
+            <select id="calc-k">
+              <option value="40" selected>Калибровка · K=40</option>
+              <option value="24">Отбор (Swiss) · K=24</option>
+              <option value="32">Плей-офф · K=32</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Результат</span>
+            <select id="calc-s">
+              <option value="1" selected>Победа (1)</option>
+              <option value="0.5">Ничья (0.5)</option>
+              <option value="0">Поражение (0)</option>
+            </select>
+          </label>
+        </div>
+        <label class="check-line">
+          <input type="checkbox" id="calc-bounty" />
+          <span>Соперник из текущего ТОП-3 (+10 баунти при победе)</span>
+        </label>
+        <div class="calc-out">
+          <div class="calc-metric">
+            <span>Ожидаемый счёт</span>
+            <strong id="calc-expected">—</strong>
+          </div>
+          <div class="calc-metric">
+            <span>Изменение ELO</span>
+            <strong id="calc-delta">—</strong>
+          </div>
+          <div class="calc-metric">
+            <span>Итоговый ELO</span>
+            <strong id="calc-new">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="block-head" style="margin-top: 24px;">
+        <h2>Шкала званий</h2>
+      </div>
+      <div class="tiers-row" id="tiers-grid"></div>
+
+      <div class="block-head" style="margin-top: 24px;">
+        <h2>Ачивки</h2>
+      </div>
+      <div class="ach-ref-grid" id="ach-guide-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>OCTO ELO</strong> · Шахматный клуб OCTOCHESS · <span id="updated-at">Обновлено: —</span></span>
+      <span class="footer-links">
+        <a href="https://t.me/octochess" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <span class="sep">|</span>
+        <span>GitHub Pages</span>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Player Profile Modal -->
+  <div id="player-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-player-name" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box">
+      <div class="modal-topbar">
+        <span class="modal-topbar-title">Профиль игрока</span>
+        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">✕</button>
+      </div>
+      <div id="modal-body" class="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

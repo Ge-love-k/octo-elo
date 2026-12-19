@@ -1,0 +1,44 @@
+name: Recalculate OCTO ELO
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Причина пересчёта (например, бан читера или ручное обновление history.json)"
+        required: false
+        default: "Manual recalculate_all"
+  push:
+    branches: ["main"]
+    paths:
+      - "data/history.json"
+      - "elo_engine.py"
+
+permissions:
+  contents: write
+
+jobs:
+  recalculate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Recalculate OCTO ELO from history.json
+        run: python elo_engine.py recalculate
+
+      - name: Commit updated data/elo_state.json
+        run: |
+          if git diff --quiet data/elo_state.json; then
+            echo "No rating changes to commit."
+            exit 0
+          fi
+          git config user.name "octo-elo-bot"
+          git config user.email "octo-elo-bot@users.noreply.github.com"
+          git add data/elo_state.json
+          git commit -m "chore: recalculate elo_state.json (${{ github.event.inputs.reason || 'auto' }})"
+          git push

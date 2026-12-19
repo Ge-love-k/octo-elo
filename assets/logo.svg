@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="OCTO ELO">
+  <rect x="1" y="1" width="46" height="46" rx="4" fill="#13191f" stroke="#00b39f" stroke-width="2"/>
+  <!-- Flat angular octagon crest -->
+  <polygon points="16,7 32,7 41,16 41,32 32,41 16,41 7,32 7,16" fill="#1a222a" stroke="#2c3742" stroke-width="1.5"/>
+  <!-- Sharp chess crown mark -->
+  <polygon points="13,30 11,17 19,23 24,13 29,23 37,17 35,30" fill="#00b39f"/>
+  <rect x="13" y="32" width="22" height="3.5" fill="#e8edf2"/>
+  <polygon points="24,10 26,12 24,14 22,12" fill="#e5b800"/>
+</svg>

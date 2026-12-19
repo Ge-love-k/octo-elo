@@ -1,0 +1,3 @@
+tournament_id,tournament_name,date,stage_type,round_name,white,black,result,is_forfeit,moves,win_reason,is_armageddon,winner_time_sec,placement_white,placement_black
+octo_blitz_example,OCTO Blitz Example,2026-12-28T20:00:00+05:00,swiss,Тур 1,PlayerOne,PlayerTwo,1-0,false,10,mate,false,25.0,1,2
+octo_blitz_example,OCTO Blitz Example,2026-12-28T20:00:00+05:00,playoff,Финал,PlayerTwo,PlayerOne,0-1,false,48,timeout,true,3.7,2,1

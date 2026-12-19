@@ -1,0 +1,50 @@
+{
+  "id": "octo_weekend_cup_example",
+  "name": "OCTO Выходной турнир #3",
+  "date": "2026-12-27T20:00:00+05:00",
+  "matches": [
+    {
+      "round_name": "Тур 1",
+      "stage_type": "swiss",
+      "white": "PlayerOne",
+      "black": "PlayerTwo",
+      "result": "1-0",
+      "moves": 24,
+      "win_reason": "mate"
+    },
+    {
+      "round_name": "Тур 2",
+      "stage_type": "swiss",
+      "white": "PlayerThree",
+      "black": "PlayerFour",
+      "result": "0.5-0.5",
+      "moves": 58
+    },
+    {
+      "round_name": "Тур 3",
+      "stage_type": "swiss",
+      "white": "PlayerOne",
+      "black": "PlayerFour",
+      "result": "1-0",
+      "is_forfeit": true,
+      "win_reason": "no_show"
+    },
+    {
+      "round_name": "Финал",
+      "stage_type": "playoff",
+      "white": "PlayerOne",
+      "black": "PlayerThree",
+      "result": "1-0",
+      "moves": 42,
+      "win_reason": "armageddon",
+      "is_armageddon": true,
+      "winner_time_sec": 4.2
+    }
+  ],
+  "placements": {
+    "PlayerOne": 1,
+    "PlayerThree": 2,
+    "PlayerTwo": 3,
+    "PlayerFour": 4
+  }
+}
