@@ -6,8 +6,12 @@
     "telegram": "https://t.me/octochess",
     "subtitle": "Официальный рейтинг клуба"
   },
-  "banned_players": [],
-  "aliases": {},
+  "banned_players": [
+    "chesscom0"
+  ],
+  "aliases": {
+    "yt-6-5_25_22_11_25_15_4-6": "Jane_Mental1st"
+  },
   "seasons": [
     {
       "id": 1,
@@ -63,7 +67,7 @@
               "round_name": "Тур 1",
               "stage_type": "swiss",
               "white": "safarik92",
-              "black": "YT-6-5_25_22_11_25_15_4-6",
+              "black": "Jane_Mental1st",
               "result": "0-1",
               "is_forfeit": false,
               "date": "2026-12-11T19:32:20+05:00"
@@ -90,7 +94,7 @@
               "round_name": "Тур 2",
               "stage_type": "swiss",
               "white": "MiMiKri1432",
-              "black": "YT-6-5_25_22_11_25_15_4-6",
+              "black": "Jane_Mental1st",
               "result": "0-1",
               "is_forfeit": false,
               "date": "2026-12-11T19:53:52+05:00"
@@ -171,7 +175,7 @@
               "round_name": "Тур 3",
               "stage_type": "swiss",
               "white": "Tallerdoor",
-              "black": "YT-6-5_25_22_11_25_15_4-6",
+              "black": "Jane_Mental1st",
               "result": "0-1",
               "is_forfeit": false,
               "date": "2026-12-12T19:25:06+05:00"
@@ -269,7 +273,7 @@
             {
               "round_name": "Тур 5",
               "stage_type": "swiss",
-              "white": "YT-6-5_25_22_11_25_15_4-6",
+              "white": "Jane_Mental1st",
               "black": "AKopyl",
               "result": "1-0",
               "is_forfeit": false,
@@ -305,7 +309,7 @@
             {
               "round_name": "Плей-офф R1",
               "stage_type": "playoff",
-              "white": "YT-6-5_25_22_11_25_15_4-6",
+              "white": "Jane_Mental1st",
               "black": "MiMiKri1432",
               "result": "1-0",
               "is_forfeit": false,
@@ -313,7 +317,7 @@
             }
           ],
           "placements": {
-            "YT-6-5_25_22_11_25_15_4-6": 1,
+            "Jane_Mental1st": 1,
             "ArsenBalbes": 3,
             "MiMiKri1432": 3,
             "AKopyl": 5,
@@ -483,9 +487,279 @@
             "N31L_69": 7,
             "siddjk": 7
           }
+        },
+        {
+          "id": "9th5nc3n",
+          "name": "OCTO Выходной Турнир #2 (Этап I)",
+          "date": "2026-12-19T20:23:07+05:00",
+          "apply_bounty": false,
+          "matches": [
+            {
+              "round_name": "Тур 1",
+              "stage_type": "swiss",
+              "white": "yurina_yuri",
+              "black": "Nogibator3_00",
+              "result": "1-0",
+              "is_forfeit": true,
+              "date": "2026-12-19T19:09:12+05:00"
+            },
+            {
+              "round_name": "Тур 1",
+              "stage_type": "swiss",
+              "white": "KokorevArseniy",
+              "black": "ProBacon1234",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-19T19:11:14+05:00"
+            },
+            {
+              "round_name": "Тур 1",
+              "stage_type": "swiss",
+              "white": "ArsenBalbes",
+              "black": "radis21",
+              "result": "1-0",
+              "is_forfeit": false,
+              "date": "2026-12-19T19:11:51+05:00"
+            },
+            {
+              "round_name": "Тур 1",
+              "stage_type": "swiss",
+              "white": "caped-crusader1939",
+              "black": "siddjk",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-19T19:13:19+05:00"
+            },
+            {
+              "round_name": "Тур 1",
+              "stage_type": "swiss",
+              "white": "Chesscom0",
+              "black": "Erwtye",
+              "result": "1-0",
+              "is_forfeit": false,
+              "date": "2026-12-19T19:23:41+05:00"
+            },
+            {
+              "round_name": "Тур 2",
+              "stage_type": "swiss",
+              "white": "Chesscom0",
+              "black": "ArsenBalbes",
+              "result": "1-0",
+              "is_forfeit": false,
+              "date": "2026-12-19T19:31:28+05:00"
+            },
+            {
+              "round_name": "Тур 2",
+              "stage_type": "swiss",
+              "white": "siddjk",
+              "black": "yurina_yuri",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-19T19:34:07+05:00"
+            },
+            {
+              "round_name": "Тур 2",
+              "stage_type": "swiss",
+              "white": "radis21",
+              "black": "KokorevArseniy",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-19T19:41:10+05:00"
+            },
+            {
+              "round_name": "Тур 2",
+              "stage_type": "swiss",
+              "white": "ProBacon1234",
+              "black": "NOT_MAT",
+              "result": "1-0",
+              "is_forfeit": true,
+              "date": "2026-12-19T19:43:23+05:00"
+            },
+            {
+              "round_name": "Тур 2",
+              "stage_type": "swiss",
+              "white": "Nogibator3_00",
+              "black": "caped-crusader1939",
+              "result": "0-1",
+              "is_forfeit": true,
+              "date": "2026-12-19T19:43:30+05:00"
+            },
+            {
+              "round_name": "Тур 3",
+              "stage_type": "swiss",
+              "white": "ArsenBalbes",
+              "black": "siddjk",
+              "result": "1-0",
+              "is_forfeit": false,
+              "date": "2026-12-19T19:47:23+05:00"
+            },
+            {
+              "round_name": "Тур 3",
+              "stage_type": "swiss",
+              "white": "caped-crusader1939",
+              "black": "KokorevArseniy",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-19T19:54:30+05:00"
+            },
+            {
+              "round_name": "Тур 3",
+              "stage_type": "swiss",
+              "white": "Nogibator3_00",
+              "black": "NOT_MAT",
+              "result": "1-0",
+              "is_forfeit": true,
+              "date": "2026-12-19T19:55:12+05:00"
+            },
+            {
+              "round_name": "Тур 3",
+              "stage_type": "swiss",
+              "white": "yurina_yuri",
+              "black": "Erwtye",
+              "result": "1-0",
+              "is_forfeit": false,
+              "date": "2026-12-19T20:01:07+05:00"
+            },
+            {
+              "round_name": "Тур 3",
+              "stage_type": "swiss",
+              "white": "ProBacon1234",
+              "black": "Chesscom0",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-19T20:01:34+05:00"
+            },
+            {
+              "round_name": "Тур 4",
+              "stage_type": "swiss",
+              "white": "ProBacon1234",
+              "black": "Erwtye",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-19T20:02:07+05:00"
+            },
+            {
+              "round_name": "Тур 4",
+              "stage_type": "swiss",
+              "white": "Nogibator3_00",
+              "black": "siddjk",
+              "result": "0-1",
+              "is_forfeit": true,
+              "date": "2026-12-19T20:09:35+05:00"
+            },
+            {
+              "round_name": "Тур 4",
+              "stage_type": "swiss",
+              "white": "KokorevArseniy",
+              "black": "ArsenBalbes",
+              "result": "1-0",
+              "is_forfeit": false,
+              "date": "2026-12-19T20:13:00+05:00"
+            },
+            {
+              "round_name": "Тур 4",
+              "stage_type": "swiss",
+              "white": "caped-crusader1939",
+              "black": "radis21",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-19T20:13:44+05:00"
+            },
+            {
+              "round_name": "Тур 4",
+              "stage_type": "swiss",
+              "white": "Chesscom0",
+              "black": "yurina_yuri",
+              "result": "1-0",
+              "is_forfeit": false,
+              "date": "2026-12-19T20:23:07+05:00"
+            }
+          ],
+          "placements": {}
+        },
+        {
+          "id": "90up1l15",
+          "name": "OCTO Выходной Турнир #2 (II этап)",
+          "date": "2026-12-20T20:05:05+05:00",
+          "apply_bounty": false,
+          "matches": [
+            {
+              "round_name": "Плей-офф R1",
+              "stage_type": "playoff",
+              "white": "glebab701_YT",
+              "black": "ArsenBalbes",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-20T18:32:49+05:00"
+            },
+            {
+              "round_name": "Плей-офф R1",
+              "stage_type": "playoff",
+              "white": "siddjk",
+              "black": "Jane_Mental1st",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-20T19:17:00+05:00"
+            },
+            {
+              "round_name": "Плей-офф R1",
+              "stage_type": "playoff",
+              "white": "KokorevArseniy",
+              "black": "Erwtye",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-20T19:18:57+05:00"
+            },
+            {
+              "round_name": "Плей-офф R1",
+              "stage_type": "playoff",
+              "white": "yurina_yuri",
+              "black": "ProBacon1234",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-20T19:33:51+05:00"
+            },
+            {
+              "round_name": "Плей-офф R2",
+              "stage_type": "playoff",
+              "white": "ProBacon1234",
+              "black": "ArsenBalbes",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-20T19:52:05+05:00"
+            },
+            {
+              "round_name": "Плей-офф R2",
+              "stage_type": "playoff",
+              "white": "Jane_Mental1st",
+              "black": "Erwtye",
+              "result": "0-1",
+              "is_forfeit": false,
+              "date": "2026-12-20T19:54:53+05:00"
+            },
+            {
+              "round_name": "Плей-офф R3",
+              "stage_type": "playoff",
+              "white": "ArsenBalbes",
+              "black": "Erwtye",
+              "result": "0-1",
+              "is_forfeit": true,
+              "date": "2026-12-20T20:05:05+05:00"
+            }
+          ],
+          "placements": {
+            "Erwtye": 1,
+            "ArsenBalbes": 2,
+            "Jane_Mental1st": 3,
+            "ProBacon1234": 3,
+            "glebab701_YT": 5,
+            "yurina_yuri": 5,
+            "KokorevArseniy": 5,
+            "siddjk": 5
+          }
         }
       ]
     }
   ],
-  "updated_at": "2026-12-20T00:03:49+05:00"
+  "updated_at": "2026-12-20T20:18:57+05:00"
 }
