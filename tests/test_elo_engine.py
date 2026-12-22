@@ -238,3 +238,25 @@ def test_rank_tiers():
     assert ee.get_rank_tier(1160)["title"] == "Претендент"
     assert ee.get_rank_tier(1250)["title"] == "Мастер OCTO"
     assert ee.get_rank_tier(1350)["title"] == "Гроссмейстер OCTO"
+
+
+def test_inactive_zero_game_players_ranked_after_active():
+    h = _base_history(
+        [
+            {
+                "id": "t1",
+                "name": "Cup",
+                "date": "2026-12-10T18:00:00+05:00",
+                "matches": [
+                    {"white": "ActiveWinner", "black": "ActiveLoser", "result": "1-0", "moves": 25},
+                    {"white": "GhostA", "black": "GhostB", "result": "1-0", "is_forfeit": True},
+                ],
+                "placements": {},
+            }
+        ]
+    )
+    state = ee.recalculate_all(h)
+    order = [p["nickname"] for p in state["leaderboard"]]
+    assert order[:2] == ["ActiveWinner", "ActiveLoser"]
+    assert set(order[2:]) == {"GhostA", "GhostB"}
+    assert state["stats"]["active_players"] == 2

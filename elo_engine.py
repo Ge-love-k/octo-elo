@@ -86,33 +86,33 @@ RANK_TIERS: list[dict[str, Any]] = [
 ACHIEVEMENTS_META: dict[str, dict[str, str]] = {
     "king_slayer": {
         "id": "king_slayer",
-        "title": "Охотник на королей",
-        "icon": "⚔️",
-        "description": "Победа над игроком из текущего ТОП-3 сезона",
+        "title": "Гроза лидеров",
+        "icon": "crown",
+        "description": "Победа над участником из текущего ТОП-3 сезона",
     },
     "win_streak_5": {
         "id": "win_streak_5",
         "title": "На кураже",
-        "icon": "🔥",
+        "icon": "flame",
         "description": "5 побед подряд в зачётных партиях",
     },
     "quick_mate": {
         "id": "quick_mate",
-        "title": "Молниеносный мат",
-        "icon": "⚡",
-        "description": "Мат до 12 хода",
+        "title": "Быстрый мат",
+        "icon": "bolt",
+        "description": "Поставить мат раньше 12-го хода",
     },
     "veteran": {
         "id": "veteran",
-        "title": "Ветеран сезона",
-        "icon": "🛡️",
-        "description": "Участие в 6+ турнирах за один сезон",
+        "title": "Постоянный игрок",
+        "icon": "shield",
+        "description": "Сыграть в 6 и более турнирах за один сезон",
     },
     "clutch": {
         "id": "clutch",
         "title": "Стальные нервы",
-        "icon": "⏱️",
-        "description": "Победа в Армагеддоне или на флажке (< 10 сек)",
+        "icon": "clock",
+        "description": "Победа в Армагеддоне или когда на часах меньше 10 секунд",
     },
 }
 
@@ -373,6 +373,7 @@ def _sort_leaderboard(players: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(
         players,
         key=lambda p: (
+            0 if (p["season_games"] > 0 or p["season_tournaments"] > 0) else 1,
             -p["rating"],
             -p["all_time_peak"],
             -p["season_wins"],
@@ -875,9 +876,13 @@ def recalculate_all(history: dict[str, Any]) -> dict[str, Any]:
     active_players = [p for p in players.values() if not p["is_banned"]]
     ordered = _sort_leaderboard(active_players)
     leaderboard: list[dict[str, Any]] = []
+    rated_rank = 0
 
     for idx, p in enumerate(ordered, start=1):
-        crown = CROWN_LABELS.get(idx) if p["season_games"] > 0 else None
+        is_season_active = (p["season_games"] > 0 or p["season_tournaments"] > 0)
+        if is_season_active:
+            rated_rank += 1
+        crown = CROWN_LABELS.get(rated_rank) if (is_season_active and p["season_games"] > 0) else None
         last_delta = last_tournament_deltas.get(p["id"], 0)
         tier = get_rank_tier(int(p["rating"]))
 
@@ -898,7 +903,8 @@ def recalculate_all(history: dict[str, Any]) -> dict[str, Any]:
 
         leaderboard.append(
             {
-                "rank": idx,
+                "rank": rated_rank if is_season_active else idx,
+                "is_active": is_season_active,
                 "crown": crown,
                 "id": p["id"],
                 "nickname": p["nickname"],
@@ -980,11 +986,15 @@ def recalculate_all(history: dict[str, Any]) -> dict[str, Any]:
         },
         "stats": {
             "total_players": len(leaderboard),
+            "active_players": sum(1 for p in leaderboard if p["is_active"]),
             "total_rated_matches": total_rated_matches,
             "total_forfeits_skipped": total_forfeits_skipped,
             "total_banned_skipped": total_banned_skipped,
             "banned_count": len(banned_set),
-            "average_elo": avg_elo,
+            "average_elo": round(
+                sum(p["rating"] for p in leaderboard if p["is_active"])
+                / max(1, sum(1 for p in leaderboard if p["is_active"]))
+            ) if any(p["is_active"] for p in leaderboard) else START_RATING,
         },
         "rules": {
             "start_rating": START_RATING,

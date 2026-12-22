@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T20:19:18+05:00",
+  "generated_at": "2026-12-22T15:53:58+05:00",
   "is_demo": false,
   "club": {
     "name": "OCTOCHESS",
@@ -18,11 +18,12 @@
   },
   "stats": {
     "total_players": 25,
+    "active_players": 23,
     "total_rated_matches": 62,
     "total_forfeits_skipped": 9,
     "total_banned_skipped": 4,
     "banned_count": 1,
-    "average_elo": 1009
+    "average_elo": 1010
   },
   "rules": {
     "start_rating": 1000,
@@ -95,33 +96,33 @@
     "achievements": [
       {
         "id": "king_slayer",
-        "title": "Охотник на королей",
-        "icon": "⚔️",
-        "description": "Победа над игроком из текущего ТОП-3 сезона"
+        "title": "Гроза лидеров",
+        "icon": "crown",
+        "description": "Победа над участником из текущего ТОП-3 сезона"
       },
       {
         "id": "win_streak_5",
         "title": "На кураже",
-        "icon": "🔥",
+        "icon": "flame",
         "description": "5 побед подряд в зачётных партиях"
       },
       {
         "id": "quick_mate",
-        "title": "Молниеносный мат",
-        "icon": "⚡",
-        "description": "Мат до 12 хода"
+        "title": "Быстрый мат",
+        "icon": "bolt",
+        "description": "Поставить мат раньше 12-го хода"
       },
       {
         "id": "veteran",
-        "title": "Ветеран сезона",
-        "icon": "🛡️",
-        "description": "Участие в 6+ турнирах за один сезон"
+        "title": "Постоянный игрок",
+        "icon": "shield",
+        "description": "Сыграть в 6 и более турнирах за один сезон"
       },
       {
         "id": "clutch",
         "title": "Стальные нервы",
-        "icon": "⏱️",
-        "description": "Победа в Армагеддоне или на флажке (< 10 сек)"
+        "icon": "clock",
+        "description": "Победа в Армагеддоне или когда на часах меньше 10 секунд"
       }
     ]
   },
@@ -193,6 +194,7 @@
   "leaderboard": [
     {
       "rank": 1,
+      "is_active": true,
       "crown": "👑 #1",
       "id": "jane_mental1st",
       "nickname": "Jane_Mental1st",
@@ -229,16 +231,16 @@
       "achievements": [
         {
           "id": "king_slayer",
-          "title": "Охотник на королей",
-          "icon": "⚔️",
-          "description": "Победа над игроком из текущего ТОП-3 сезона",
+          "title": "Гроза лидеров",
+          "icon": "crown",
+          "description": "Победа над участником из текущего ТОП-3 сезона",
           "season_id": 1,
           "unlocked_at": "2026-12-12T20:51:37+05:00"
         },
         {
           "id": "win_streak_5",
           "title": "На кураже",
-          "icon": "🔥",
+          "icon": "flame",
           "description": "5 побед подряд в зачётных партиях",
           "season_id": 1,
           "unlocked_at": "2026-12-13T19:46:37+05:00"
@@ -699,6 +701,7 @@
     },
     {
       "rank": 2,
+      "is_active": true,
       "crown": "🥈 #2",
       "id": "arsenbalbes",
       "nickname": "ArsenBalbes",
@@ -735,9 +738,9 @@
       "achievements": [
         {
           "id": "king_slayer",
-          "title": "Охотник на королей",
-          "icon": "⚔️",
-          "description": "Победа над игроком из текущего ТОП-3 сезона",
+          "title": "Гроза лидеров",
+          "icon": "crown",
+          "description": "Победа над участником из текущего ТОП-3 сезона",
           "season_id": 1,
           "unlocked_at": "2026-12-12T20:13:31+05:00"
         }
@@ -1295,6 +1298,7 @@
     },
     {
       "rank": 3,
+      "is_active": true,
       "crown": "🥉 #3",
       "id": "erwtye",
       "nickname": "Erwtye",
@@ -1331,9 +1335,9 @@
       "achievements": [
         {
           "id": "king_slayer",
-          "title": "Охотник на королей",
-          "icon": "⚔️",
-          "description": "Победа над игроком из текущего ТОП-3 сезона",
+          "title": "Гроза лидеров",
+          "icon": "crown",
+          "description": "Победа над участником из текущего ТОП-3 сезона",
           "season_id": 1,
           "unlocked_at": "2026-12-20T19:54:53+05:00"
         }
@@ -1518,6 +1522,7 @@
     },
     {
       "rank": 4,
+      "is_active": true,
       "crown": null,
       "id": "akopyl",
       "nickname": "AKopyl",
@@ -1707,6 +1712,7 @@
     },
     {
       "rank": 5,
+      "is_active": true,
       "crown": null,
       "id": "akim764_764",
       "nickname": "Akim764_764",
@@ -1896,6 +1902,7 @@
     },
     {
       "rank": 6,
+      "is_active": true,
       "crown": null,
       "id": "glebab701_yt",
       "nickname": "glebab701_YT",
@@ -2173,6 +2180,7 @@
     },
     {
       "rank": 7,
+      "is_active": true,
       "crown": null,
       "id": "mimikri1432",
       "nickname": "MiMiKri1432",
@@ -2392,6 +2400,7 @@
     },
     {
       "rank": 8,
+      "is_active": true,
       "crown": null,
       "id": "kokorevarseniy",
       "nickname": "KokorevArseniy",
@@ -2428,9 +2437,9 @@
       "achievements": [
         {
           "id": "king_slayer",
-          "title": "Охотник на королей",
-          "icon": "⚔️",
-          "description": "Победа над игроком из текущего ТОП-3 сезона",
+          "title": "Гроза лидеров",
+          "icon": "crown",
+          "description": "Победа над участником из текущего ТОП-3 сезона",
           "season_id": 1,
           "unlocked_at": "2026-12-19T20:13:00+05:00"
         }
@@ -2621,6 +2630,7 @@
     },
     {
       "rank": 9,
+      "is_active": true,
       "crown": null,
       "id": "yurina_yuri",
       "nickname": "yurina_yuri",
@@ -2657,9 +2667,9 @@
       "achievements": [
         {
           "id": "king_slayer",
-          "title": "Охотник на королей",
-          "icon": "⚔️",
-          "description": "Победа над игроком из текущего ТОП-3 сезона",
+          "title": "Гроза лидеров",
+          "icon": "crown",
+          "description": "Победа над участником из текущего ТОП-3 сезона",
           "season_id": 1,
           "unlocked_at": "2026-12-16T17:11:26+05:00"
         }
@@ -2980,6 +2990,7 @@
     },
     {
       "rank": 10,
+      "is_active": true,
       "crown": null,
       "id": "probacon1234",
       "nickname": "ProBacon1234",
@@ -3193,6 +3204,7 @@
     },
     {
       "rank": 11,
+      "is_active": true,
       "crown": null,
       "id": "dexerti",
       "nickname": "DEXERTI",
@@ -3346,6 +3358,7 @@
     },
     {
       "rank": 12,
+      "is_active": true,
       "crown": null,
       "id": "safarik92",
       "nickname": "safarik92",
@@ -3535,230 +3548,7 @@
     },
     {
       "rank": 13,
-      "crown": null,
-      "id": "nogibator3_00",
-      "nickname": "Nogibator3_00",
-      "rating": 1000,
-      "rank_tier": "Игрок OCTO",
-      "rank_id": "player",
-      "rank_color": "#94a3b8",
-      "tier_min": 1000,
-      "next_tier_title": "Боец",
-      "next_tier_min": 1080,
-      "season_games": 0,
-      "season_wins": 0,
-      "season_draws": 0,
-      "season_losses": 0,
-      "season_winrate": 0.0,
-      "season_scalps": 0,
-      "season_tournaments": 0,
-      "win_streak": 0,
-      "k_factor_swiss": 40,
-      "is_calibrating": true,
-      "last_tournament_delta": 0,
-      "last_tournament_name": "OCTO Выходной Турнир #2 (II этап)",
-      "all_time_peak": 1000,
-      "total_games": 0,
-      "total_wins": 0,
-      "total_draws": 0,
-      "total_losses": 0,
-      "total_winrate": 0.0,
-      "total_scalps": 0,
-      "total_tournaments": 0,
-      "best_win_streak": 0,
-      "titles_won": 0,
-      "eternal_medals": [],
-      "achievements": [],
-      "recent_matches": [
-        {
-          "entry_type": "forfeit",
-          "season_id": 1,
-          "tournament_id": "9th5nc3n",
-          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
-          "round_name": "Тур 4",
-          "stage_type": "swiss",
-          "date": "2026-12-19T20:09:35+05:00",
-          "color": "white",
-          "opponent": "siddjk",
-          "opponent_elo": 962,
-          "result": "L",
-          "score_text": "0-1",
-          "k_factor": 0,
-          "delta": 0,
-          "bounty": 0,
-          "total_delta": 0,
-          "elo_after": 1000,
-          "is_forfeit": true,
-          "note": "Тех. исход / < 2 ходов — не в зачёт",
-          "tags": [
-            "ТП"
-          ]
-        },
-        {
-          "entry_type": "forfeit",
-          "season_id": 1,
-          "tournament_id": "9th5nc3n",
-          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
-          "round_name": "Тур 3",
-          "stage_type": "swiss",
-          "date": "2026-12-19T19:55:12+05:00",
-          "color": "white",
-          "opponent": "NOT_MAT",
-          "opponent_elo": 1000,
-          "result": "W",
-          "score_text": "1-0",
-          "k_factor": 0,
-          "delta": 0,
-          "bounty": 0,
-          "total_delta": 0,
-          "elo_after": 1000,
-          "is_forfeit": true,
-          "note": "Тех. исход / < 2 ходов — не в зачёт",
-          "tags": [
-            "ТП"
-          ]
-        },
-        {
-          "entry_type": "forfeit",
-          "season_id": 1,
-          "tournament_id": "9th5nc3n",
-          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
-          "round_name": "Тур 2",
-          "stage_type": "swiss",
-          "date": "2026-12-19T19:43:30+05:00",
-          "color": "white",
-          "opponent": "caped-crusader1939",
-          "opponent_elo": 982,
-          "result": "L",
-          "score_text": "0-1",
-          "k_factor": 0,
-          "delta": 0,
-          "bounty": 0,
-          "total_delta": 0,
-          "elo_after": 1000,
-          "is_forfeit": true,
-          "note": "Тех. исход / < 2 ходов — не в зачёт",
-          "tags": [
-            "ТП"
-          ]
-        },
-        {
-          "entry_type": "forfeit",
-          "season_id": 1,
-          "tournament_id": "9th5nc3n",
-          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
-          "round_name": "Тур 1",
-          "stage_type": "swiss",
-          "date": "2026-12-19T19:09:12+05:00",
-          "color": "black",
-          "opponent": "yurina_yuri",
-          "opponent_elo": 992,
-          "result": "L",
-          "score_text": "1-0",
-          "k_factor": 0,
-          "delta": 0,
-          "bounty": 0,
-          "total_delta": 0,
-          "elo_after": 1000,
-          "is_forfeit": true,
-          "note": "Тех. исход / < 2 ходов — не в зачёт",
-          "tags": [
-            "ТП"
-          ]
-        }
-      ],
-      "rating_curve": []
-    },
-    {
-      "rank": 14,
-      "crown": null,
-      "id": "not_mat",
-      "nickname": "NOT_MAT",
-      "rating": 1000,
-      "rank_tier": "Игрок OCTO",
-      "rank_id": "player",
-      "rank_color": "#94a3b8",
-      "tier_min": 1000,
-      "next_tier_title": "Боец",
-      "next_tier_min": 1080,
-      "season_games": 0,
-      "season_wins": 0,
-      "season_draws": 0,
-      "season_losses": 0,
-      "season_winrate": 0.0,
-      "season_scalps": 0,
-      "season_tournaments": 0,
-      "win_streak": 0,
-      "k_factor_swiss": 40,
-      "is_calibrating": true,
-      "last_tournament_delta": 0,
-      "last_tournament_name": "OCTO Выходной Турнир #2 (II этап)",
-      "all_time_peak": 1000,
-      "total_games": 0,
-      "total_wins": 0,
-      "total_draws": 0,
-      "total_losses": 0,
-      "total_winrate": 0.0,
-      "total_scalps": 0,
-      "total_tournaments": 0,
-      "best_win_streak": 0,
-      "titles_won": 0,
-      "eternal_medals": [],
-      "achievements": [],
-      "recent_matches": [
-        {
-          "entry_type": "forfeit",
-          "season_id": 1,
-          "tournament_id": "9th5nc3n",
-          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
-          "round_name": "Тур 3",
-          "stage_type": "swiss",
-          "date": "2026-12-19T19:55:12+05:00",
-          "color": "black",
-          "opponent": "Nogibator3_00",
-          "opponent_elo": 1000,
-          "result": "L",
-          "score_text": "1-0",
-          "k_factor": 0,
-          "delta": 0,
-          "bounty": 0,
-          "total_delta": 0,
-          "elo_after": 1000,
-          "is_forfeit": true,
-          "note": "Тех. исход / < 2 ходов — не в зачёт",
-          "tags": [
-            "ТП"
-          ]
-        },
-        {
-          "entry_type": "forfeit",
-          "season_id": 1,
-          "tournament_id": "9th5nc3n",
-          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
-          "round_name": "Тур 2",
-          "stage_type": "swiss",
-          "date": "2026-12-19T19:43:23+05:00",
-          "color": "black",
-          "opponent": "ProBacon1234",
-          "opponent_elo": 1020,
-          "result": "L",
-          "score_text": "1-0",
-          "k_factor": 0,
-          "delta": 0,
-          "bounty": 0,
-          "total_delta": 0,
-          "elo_after": 1000,
-          "is_forfeit": true,
-          "note": "Тех. исход / < 2 ходов — не в зачёт",
-          "tags": [
-            "ТП"
-          ]
-        }
-      ],
-      "rating_curve": []
-    },
-    {
-      "rank": 15,
+      "is_active": true,
       "crown": null,
       "id": "n31l_69",
       "nickname": "N31L_69",
@@ -3795,9 +3585,9 @@
       "achievements": [
         {
           "id": "king_slayer",
-          "title": "Охотник на королей",
-          "icon": "⚔️",
-          "description": "Победа над игроком из текущего ТОП-3 сезона",
+          "title": "Гроза лидеров",
+          "icon": "crown",
+          "description": "Победа над участником из текущего ТОП-3 сезона",
           "season_id": 1,
           "unlocked_at": "2026-12-12T19:26:11+05:00"
         }
@@ -4105,7 +3895,8 @@
       ]
     },
     {
-      "rank": 16,
+      "rank": 14,
+      "is_active": true,
       "crown": null,
       "id": "radis21",
       "nickname": "radis21",
@@ -4236,7 +4027,8 @@
       ]
     },
     {
-      "rank": 17,
+      "rank": 15,
+      "is_active": true,
       "crown": null,
       "id": "grom_alien",
       "nickname": "Grom_Alien",
@@ -4427,7 +4219,8 @@
       ]
     },
     {
-      "rank": 18,
+      "rank": 16,
+      "is_active": true,
       "crown": null,
       "id": "nurali4324",
       "nickname": "nurali4324",
@@ -4618,7 +4411,8 @@
       ]
     },
     {
-      "rank": 19,
+      "rank": 17,
+      "is_active": true,
       "crown": null,
       "id": "tallerdoor",
       "nickname": "Tallerdoor",
@@ -4779,7 +4573,8 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 18,
+      "is_active": true,
       "crown": null,
       "id": "gmwafflefiscer",
       "nickname": "GMwaffleFiscer",
@@ -4940,7 +4735,8 @@
       ]
     },
     {
-      "rank": 21,
+      "rank": 19,
+      "is_active": true,
       "crown": null,
       "id": "kukichick",
       "nickname": "kukichick",
@@ -5041,7 +4837,8 @@
       ]
     },
     {
-      "rank": 22,
+      "rank": 20,
+      "is_active": true,
       "crown": null,
       "id": "siddjk",
       "nickname": "siddjk",
@@ -5372,7 +5169,8 @@
       ]
     },
     {
-      "rank": 23,
+      "rank": 21,
+      "is_active": true,
       "crown": null,
       "id": "caped-crusader1939",
       "nickname": "caped-crusader1939",
@@ -5759,7 +5557,8 @@
       ]
     },
     {
-      "rank": 24,
+      "rank": 22,
+      "is_active": true,
       "crown": null,
       "id": "femboy4ik_2",
       "nickname": "Femboy4ik_2",
@@ -5950,7 +5749,8 @@
       ]
     },
     {
-      "rank": 25,
+      "rank": 23,
+      "is_active": true,
       "crown": null,
       "id": "immenseback",
       "nickname": "ImmenseBack",
@@ -6079,6 +5879,232 @@
           "season_id": 1
         }
       ]
+    },
+    {
+      "rank": 24,
+      "is_active": false,
+      "crown": null,
+      "id": "nogibator3_00",
+      "nickname": "Nogibator3_00",
+      "rating": 1000,
+      "rank_tier": "Игрок OCTO",
+      "rank_id": "player",
+      "rank_color": "#94a3b8",
+      "tier_min": 1000,
+      "next_tier_title": "Боец",
+      "next_tier_min": 1080,
+      "season_games": 0,
+      "season_wins": 0,
+      "season_draws": 0,
+      "season_losses": 0,
+      "season_winrate": 0.0,
+      "season_scalps": 0,
+      "season_tournaments": 0,
+      "win_streak": 0,
+      "k_factor_swiss": 40,
+      "is_calibrating": true,
+      "last_tournament_delta": 0,
+      "last_tournament_name": "OCTO Выходной Турнир #2 (II этап)",
+      "all_time_peak": 1000,
+      "total_games": 0,
+      "total_wins": 0,
+      "total_draws": 0,
+      "total_losses": 0,
+      "total_winrate": 0.0,
+      "total_scalps": 0,
+      "total_tournaments": 0,
+      "best_win_streak": 0,
+      "titles_won": 0,
+      "eternal_medals": [],
+      "achievements": [],
+      "recent_matches": [
+        {
+          "entry_type": "forfeit",
+          "season_id": 1,
+          "tournament_id": "9th5nc3n",
+          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
+          "round_name": "Тур 4",
+          "stage_type": "swiss",
+          "date": "2026-12-19T20:09:35+05:00",
+          "color": "white",
+          "opponent": "siddjk",
+          "opponent_elo": 962,
+          "result": "L",
+          "score_text": "0-1",
+          "k_factor": 0,
+          "delta": 0,
+          "bounty": 0,
+          "total_delta": 0,
+          "elo_after": 1000,
+          "is_forfeit": true,
+          "note": "Тех. исход / < 2 ходов — не в зачёт",
+          "tags": [
+            "ТП"
+          ]
+        },
+        {
+          "entry_type": "forfeit",
+          "season_id": 1,
+          "tournament_id": "9th5nc3n",
+          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
+          "round_name": "Тур 3",
+          "stage_type": "swiss",
+          "date": "2026-12-19T19:55:12+05:00",
+          "color": "white",
+          "opponent": "NOT_MAT",
+          "opponent_elo": 1000,
+          "result": "W",
+          "score_text": "1-0",
+          "k_factor": 0,
+          "delta": 0,
+          "bounty": 0,
+          "total_delta": 0,
+          "elo_after": 1000,
+          "is_forfeit": true,
+          "note": "Тех. исход / < 2 ходов — не в зачёт",
+          "tags": [
+            "ТП"
+          ]
+        },
+        {
+          "entry_type": "forfeit",
+          "season_id": 1,
+          "tournament_id": "9th5nc3n",
+          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
+          "round_name": "Тур 2",
+          "stage_type": "swiss",
+          "date": "2026-12-19T19:43:30+05:00",
+          "color": "white",
+          "opponent": "caped-crusader1939",
+          "opponent_elo": 982,
+          "result": "L",
+          "score_text": "0-1",
+          "k_factor": 0,
+          "delta": 0,
+          "bounty": 0,
+          "total_delta": 0,
+          "elo_after": 1000,
+          "is_forfeit": true,
+          "note": "Тех. исход / < 2 ходов — не в зачёт",
+          "tags": [
+            "ТП"
+          ]
+        },
+        {
+          "entry_type": "forfeit",
+          "season_id": 1,
+          "tournament_id": "9th5nc3n",
+          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
+          "round_name": "Тур 1",
+          "stage_type": "swiss",
+          "date": "2026-12-19T19:09:12+05:00",
+          "color": "black",
+          "opponent": "yurina_yuri",
+          "opponent_elo": 992,
+          "result": "L",
+          "score_text": "1-0",
+          "k_factor": 0,
+          "delta": 0,
+          "bounty": 0,
+          "total_delta": 0,
+          "elo_after": 1000,
+          "is_forfeit": true,
+          "note": "Тех. исход / < 2 ходов — не в зачёт",
+          "tags": [
+            "ТП"
+          ]
+        }
+      ],
+      "rating_curve": []
+    },
+    {
+      "rank": 25,
+      "is_active": false,
+      "crown": null,
+      "id": "not_mat",
+      "nickname": "NOT_MAT",
+      "rating": 1000,
+      "rank_tier": "Игрок OCTO",
+      "rank_id": "player",
+      "rank_color": "#94a3b8",
+      "tier_min": 1000,
+      "next_tier_title": "Боец",
+      "next_tier_min": 1080,
+      "season_games": 0,
+      "season_wins": 0,
+      "season_draws": 0,
+      "season_losses": 0,
+      "season_winrate": 0.0,
+      "season_scalps": 0,
+      "season_tournaments": 0,
+      "win_streak": 0,
+      "k_factor_swiss": 40,
+      "is_calibrating": true,
+      "last_tournament_delta": 0,
+      "last_tournament_name": "OCTO Выходной Турнир #2 (II этап)",
+      "all_time_peak": 1000,
+      "total_games": 0,
+      "total_wins": 0,
+      "total_draws": 0,
+      "total_losses": 0,
+      "total_winrate": 0.0,
+      "total_scalps": 0,
+      "total_tournaments": 0,
+      "best_win_streak": 0,
+      "titles_won": 0,
+      "eternal_medals": [],
+      "achievements": [],
+      "recent_matches": [
+        {
+          "entry_type": "forfeit",
+          "season_id": 1,
+          "tournament_id": "9th5nc3n",
+          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
+          "round_name": "Тур 3",
+          "stage_type": "swiss",
+          "date": "2026-12-19T19:55:12+05:00",
+          "color": "black",
+          "opponent": "Nogibator3_00",
+          "opponent_elo": 1000,
+          "result": "L",
+          "score_text": "1-0",
+          "k_factor": 0,
+          "delta": 0,
+          "bounty": 0,
+          "total_delta": 0,
+          "elo_after": 1000,
+          "is_forfeit": true,
+          "note": "Тех. исход / < 2 ходов — не в зачёт",
+          "tags": [
+            "ТП"
+          ]
+        },
+        {
+          "entry_type": "forfeit",
+          "season_id": 1,
+          "tournament_id": "9th5nc3n",
+          "tournament_name": "OCTO Выходной Турнир #2 (Этап I)",
+          "round_name": "Тур 2",
+          "stage_type": "swiss",
+          "date": "2026-12-19T19:43:23+05:00",
+          "color": "black",
+          "opponent": "ProBacon1234",
+          "opponent_elo": 1020,
+          "result": "L",
+          "score_text": "1-0",
+          "k_factor": 0,
+          "delta": 0,
+          "bounty": 0,
+          "total_delta": 0,
+          "elo_after": 1000,
+          "is_forfeit": true,
+          "note": "Тех. исход / < 2 ходов — не в зачёт",
+          "tags": [
+            "ТП"
+          ]
+        }
+      ],
+      "rating_curve": []
     }
   ]
 }
